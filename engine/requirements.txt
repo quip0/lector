@@ -1,0 +1,6 @@
+mlx==0.33.0
+mlx-audio==0.6.13
+ptts==0.10.2
+transformers==5.27.1
+soundfile==0.14.0
+num2words==0.5.14

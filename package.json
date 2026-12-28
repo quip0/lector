@@ -1,0 +1,25 @@
+{
+  "name": "lector",
+  "version": "0.1.0",
+  "description": "Reads your EPUB, PDF and text files aloud, with a voice that runs on your own device",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "prestart": "node scripts/ensure-electron.js && node scripts/ensure-signature.js",
+    "app": "node scripts/make-app.js",
+    "test": "node --test test/",
+    "postinstall": "node scripts/vendor.js && node scripts/ensure-electron.js && node scripts/ensure-signature.js"
+  },
+  "allowScripts": {
+    "electron@45.8.2": true
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "koffi": "^3.5.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

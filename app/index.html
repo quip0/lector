@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'">
+  <title>Lector</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <canvas id="map" aria-label="The book as a record. Click its groove to listen from there."></canvas>
+  <header id="titlebar"></header>
+
+  <div id="head"><h1 id="title"></h1><p id="author"></p><p id="left"></p></div>
+  <div id="shelf" hidden></div>
+  <p id="words" aria-live="off"></p>
+
+  <aside id="panel" class="glass" hidden></aside>
+  <p id="status" role="status"></p>
+
+  <div id="dock" class="glass">
+    <div id="buttons">
+      <button id="b-shelf" aria-label="Your books" data-tip="Your books"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3M4 17c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg></button>
+      <button id="b-back" aria-label="Back a sentence" data-tip="Back a sentence"><svg viewBox="0 0 24 24"><path d="M17.500 6.500L9 12l8.500 5.500zM6.500 6.500v11"/></svg></button>
+      <button id="b-play" aria-label="Play" data-tip="Play"><svg viewBox="0 0 24 24"><path class="play" d="M8 5.500v13l10.500-6.500z"/><path class="stop" d="M8.500 6v12M15.500 6v12"/></svg></button>
+      <button id="b-next" aria-label="Forward a sentence" data-tip="Forward a sentence"><svg viewBox="0 0 24 24"><path d="M6.500 6.500L15 12l-8.500 5.500zM17.500 6.500v11"/></svg></button>
+      <button id="b-text" aria-label="Read along" data-tip="Read along"><svg viewBox="0 0 24 24"><path d="M5 6.500h14M5 12h14M5 17.500h8"/></svg></button>
+      <button id="b-book" aria-label="Chapters and audio" data-tip="Chapters and audio"><svg viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11"/><path d="M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01" stroke-width="2.400"/></svg></button>
+      <button id="b-voice" aria-label="Voice and speed" data-tip="Voice and speed"><svg viewBox="0 0 24 24"><path d="M4 10.500v3M8 7.500v9M12 4.500v15M16 8.500v7M20 10.500v3"/></svg></button>
+      <button id="b-add" aria-label="Add a book" data-tip="Add an EPUB, PDF or text file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+  </div>
+  <input id="file" type="file" accept=".epub,.pdf,.txt,.text,.md" multiple hidden>
+  <div id="drop" hidden><p>Drop to add</p></div>
+  <div id="tip" class="glass" aria-hidden="true"></div>
+</body>
+</html>
